@@ -6,17 +6,64 @@
 
 #include "tbkmini_common.dtsi"
 
-// The TBK Mini has the same 42-key arrangement as the Corne, so reuse its
-// physical layout (needed for ZMK Studio).
-#include <layouts/foostan/corne/6column.dtsi>
-
-&foostan_corne_6col_layout {
-	transform = <&default_transform>;
-};
+#include <physical_layouts.dtsi>
 
 / {
 	chosen {
-		zmk,physical-layout = &foostan_corne_6col_layout;
+		zmk,physical-layout = &tbkmini_layout;
+	};
+
+	// Physical key positions for ZMK Studio, converted from the keymap
+	// editor layout in config/6x3-3.json (units: 1/100 key, 1/100 degree).
+	tbkmini_layout: tbkmini_layout {
+		compatible = "zmk,physical-layout";
+		display-name = "6x3+3";
+		transform = <&default_transform>;
+
+		keys  //                     w   h    x    y      rot    rx    ry
+			= <&key_physical_attrs 100 100    0   37        0     0     0>
+			, <&key_physical_attrs 100 100  100   37        0     0     0>
+			, <&key_physical_attrs 100 100  200   12        0     0     0>
+			, <&key_physical_attrs 100 100  300    0        0     0     0>
+			, <&key_physical_attrs 100 100  400   12        0     0     0>
+			, <&key_physical_attrs 100 100  500   25        0     0     0>
+			, <&key_physical_attrs 100 100  900   25        0     0     0>
+			, <&key_physical_attrs 100 100 1000   12        0     0     0>
+			, <&key_physical_attrs 100 100 1100    0        0     0     0>
+			, <&key_physical_attrs 100 100 1200   12        0     0     0>
+			, <&key_physical_attrs 100 100 1300   37        0     0     0>
+			, <&key_physical_attrs 100 100 1400   37        0     0     0>
+			, <&key_physical_attrs 100 100    0  137        0     0     0>
+			, <&key_physical_attrs 100 100  100  137        0     0     0>
+			, <&key_physical_attrs 100 100  200  112        0     0     0>
+			, <&key_physical_attrs 100 100  300  100        0     0     0>
+			, <&key_physical_attrs 100 100  400  112        0     0     0>
+			, <&key_physical_attrs 100 100  500  125        0     0     0>
+			, <&key_physical_attrs 100 100  900  125        0     0     0>
+			, <&key_physical_attrs 100 100 1000  112        0     0     0>
+			, <&key_physical_attrs 100 100 1100  100        0     0     0>
+			, <&key_physical_attrs 100 100 1200  112        0     0     0>
+			, <&key_physical_attrs 100 100 1300  137        0     0     0>
+			, <&key_physical_attrs 100 100 1400  137        0     0     0>
+			, <&key_physical_attrs 100 100    0  237        0     0     0>
+			, <&key_physical_attrs 100 100  100  237        0     0     0>
+			, <&key_physical_attrs 100 100  200  212        0     0     0>
+			, <&key_physical_attrs 100 100  300  200        0     0     0>
+			, <&key_physical_attrs 100 100  400  212        0     0     0>
+			, <&key_physical_attrs 100 100  500  225        0     0     0>
+			, <&key_physical_attrs 100 100  900  225        0     0     0>
+			, <&key_physical_attrs 100 100 1000  212        0     0     0>
+			, <&key_physical_attrs 100 100 1100  200        0     0     0>
+			, <&key_physical_attrs 100 100 1200  212        0     0     0>
+			, <&key_physical_attrs 100 100 1300  237        0     0     0>
+			, <&key_physical_attrs 100 100 1400  237        0     0     0>
+			, <&key_physical_attrs 100 100  348  314        0     0     0>
+			, <&key_physical_attrs 100 100  348  314     1500   398   764>
+			, <&key_physical_attrs 100 150  348  264     3000   398   764>
+			, <&key_physical_attrs 100 150 1052  264  (-3000)  1102   764>
+			, <&key_physical_attrs 100 100 1052  314  (-1500)  1102   764>
+			, <&key_physical_attrs 100 100 1052  314        0     0     0>
+			;
 	};
 
 	default_transform: keymap_transform_0 {
