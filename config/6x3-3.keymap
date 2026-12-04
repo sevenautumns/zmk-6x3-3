@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Casey Webster
+ * Shared 6x3+3 keymap for the Corne and the TBK Mini.
  *
  * SPDX-License-Identifier: MIT
  */
@@ -27,7 +27,6 @@
     behaviors {
         hml: home_row_left {
             compatible = "zmk,behavior-hold-tap";
-            label = "HMLB";
             bindings = <&kp>, <&kp>;
 
             #binding-cells = <2>;
@@ -39,7 +38,6 @@
 
         hmr: home_row_right {
             compatible = "zmk,behavior-hold-tap";
-            label = "HMR";
             bindings = <&kp>, <&kp>;
 
             #binding-cells = <2>;
@@ -51,7 +49,6 @@
 
         thr: thumb_right {
             compatible = "zmk,behavior-hold-tap";
-            label = "THR";
             bindings = <&mo>, <&kp>;
 
             #binding-cells = <2>;
@@ -63,7 +60,6 @@
 
         thl: thumb_left {
             compatible = "zmk,behavior-hold-tap";
-            label = "THL";
             bindings = <&mo>, <&kp>;
 
             #binding-cells = <2>;
@@ -78,11 +74,13 @@
         compatible = "zmk,keymap";
 
         default_layer {
-            // ---------------------------------------------------------------------------------------------------------------------------------
-            // |  ESC  |  Q  |  W  |  F   |  P   |  B   |    |  J   |  L   |  U  |  Y  |  '  |   \  |
-            // |  TAB  |  A  |  R  |  S   |  T   |  G   |    |  M   |  N   |  E  |  I  |  O  |   '  |
-            // | SHIFT |  Z  |  X  |  C   |  D   |  V   |    |  K   |  H   |  ,  |  .  |  /  | CTRL |
-            //                     | ESC  | SPC  | TAB  |    | RET  | BSPC | DEL |
+            // QWERTY with home row mods (GUI/ALT/CTRL/SHIFT), outer columns unused.
+            // Combo G+H = caps word. Function layer: SYM + RET key, or MED + SPC key.
+            // |     |  Q  |  W  |  E  |  R  |  T  |    |  Y  |  U  |  I  |  O  |  P  |     |
+            // |     |  A  |  S  |  D  |  F  |  G  |    |  H  |  J  |  K  |  L  |  ;  |  '  |
+            // |     |  Z  |  X  |  C  |  V  |  B  |    |  N  |  M  |  ,  |  .  |  /  |     |
+            //                   | ESC | TAB | SPC |    | RET | BSPC| DEL |   tap
+            //                   | RALT| NUM | SYM |    | MED | NAV | RALT|   hold
 
             bindings = <
 &none  &kp Q            &kp W            &kp E               &kp R              &kp T           &kp Y       &kp U               &kp I               &kp O            &kp P                     &none
@@ -128,12 +126,14 @@
             >;
         };
 
+        // Outer columns: bootloader (top) and reset (bottom). Both only act on
+        // the half they are pressed on, hence one pair per half.
         media_layer {
             bindings = <
-&none  &kp EXCL      &kp AT      &kp HASH  &kp DOLLAR  &kp PERCENT     &none  &bt BT_CLR       &out OUT_BLE  &out OUT_USB  &none          &none
-&none  &kp C_VOL_DN  &kp C_PREV  &kp C_PP  &kp C_NEXT  &kp C_VOL_UP    &none  &kp RIGHT_SHIFT  &kp RCTRL     &kp LEFT_ALT  &kp RIGHT_GUI  &none
-&none  &none         &none       &none     &none       &none           &none  &bt BT_SEL 1     &bt BT_SEL 2  &bt BT_SEL 3  &none          &none
-                                 &kp ESC   &kp TAB     &mo 4           &none  &none            &none
+&bootloader  &kp EXCL      &kp AT      &kp HASH  &kp DOLLAR  &kp PERCENT     &none         &bt BT_CLR       &out OUT_BLE  &out OUT_USB  &none          &bootloader
+&none        &kp C_VOL_DN  &kp C_PREV  &kp C_PP  &kp C_NEXT  &kp C_VOL_UP    &none         &kp RIGHT_SHIFT  &kp RCTRL     &kp LEFT_ALT  &kp RIGHT_GUI  &none
+&sys_reset   &none         &none       &none     &none       &none           &bt BT_SEL 0  &bt BT_SEL 1     &bt BT_SEL 2  &bt BT_SEL 3  &none          &sys_reset
+                                       &kp ESC   &kp TAB     &mo 4           &none         &none            &none
             >;
         };
     };

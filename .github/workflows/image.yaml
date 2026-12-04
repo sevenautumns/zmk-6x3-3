@@ -1,6 +1,13 @@
 name: Update Keymap SVG
 
-on: [push]
+on:
+  push:
+    paths:
+      - config/6x3-3.keymap
+      - config/6x3-3.json
+      - keymap_drawer.yaml
+      - .github/workflows/image.yaml
+  workflow_dispatch:
 
 jobs:
   build:
@@ -15,10 +22,10 @@ jobs:
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     - name: Set up Python
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: '3.13'
 
@@ -36,7 +43,7 @@ jobs:
           -o keymap.svg keymap.yaml
 
     - name: Commit new Image
-      uses: stefanzweifel/git-auto-commit-action@v6
+      uses: stefanzweifel/git-auto-commit-action@v7
       with:
         commit_message: 'chore: update keymap SVG'
         file_pattern: 'keymap.svg'

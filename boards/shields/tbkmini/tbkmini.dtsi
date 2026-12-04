@@ -6,9 +6,17 @@
 
 #include "tbkmini_common.dtsi"
 
+// The TBK Mini has the same 42-key arrangement as the Corne, so reuse its
+// physical layout (needed for ZMK Studio).
+#include <layouts/foostan/corne/6column.dtsi>
+
+&foostan_corne_6col_layout {
+	transform = <&default_transform>;
+};
+
 / {
 	chosen {
-		zmk,matrix_transform = &default_transform;
+		zmk,physical-layout = &foostan_corne_6col_layout;
 	};
 
 	default_transform: keymap_transform_0 {

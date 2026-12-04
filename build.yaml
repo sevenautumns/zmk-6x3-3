@@ -1,37 +1,27 @@
-# This file generates the GitHub Actions matrix
-# For simple board + shield combinations, add them
-# to the top level board and shield arrays, for more
-# control, add individual board + shield combinations to
-# the `include` property, e.g:
-#
-# board: [ "nice_nano_v2" ]
-# shield: [ "corne_left", "corne_right" ]
-# include:
-#   - board: bdn9_rev2
-#   - board: nice_nano_v2
-#     shield: reviung41
-#
+# This file generates the GitHub Actions matrix.
+# Every build is listed explicitly under `include`.
+# See https://zmk.dev/docs/customization#building-additional-keyboards
 ---
-board: [ "nice_nano" ]
-shield: [ "corne_left", "corne_right", "tbkmini_left", "tbkmini_right" ]
-cmake-args: [ "-DKEYMAP_FILE=../../config/6x3-3.keymap" ]
 include:
-  - board: "nice_nano"
+  - board: "nice_nano//zmk"
     shield: corne_left
+    cmake-args: "-DKEYMAP_FILE=../../config/6x3-3.keymap"
     # snippet: "choc-sunset"
     # artifact-name: corne_left-choc_sunset
-  - board: "nice_nano"
+  - board: "nice_nano//zmk"
     shield: corne_right
+    cmake-args: "-DKEYMAP_FILE=../../config/6x3-3.keymap"
     # snippet: "choc-sunset"
     # artifact-name: corne_right-choc_sunset
-  - board: "nice_nano"
+  - board: "nice_nano//zmk"
     shield: tbkmini_left
+    cmake-args: "-DKEYMAP_FILE=../../config/6x3-3.keymap"
     # snippet: "gazzew-u4-silent-tactile"
     # artifact-name: tbkmini_left-gazzew_silent
-  - board: "nice_nano"
+  - board: "nice_nano//zmk"
     shield: tbkmini_right
+    cmake-args: "-DKEYMAP_FILE=../../config/6x3-3.keymap"
     # snippet: "gazzew-u4-silent-tactile"
     # artifact-name: tbkmini_right-gazzew_silent
-  - board: "nice_nano"
+  - board: "nice_nano//zmk"
     shield: settings_reset
-  
